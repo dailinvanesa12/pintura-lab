@@ -53,13 +53,13 @@ table { width: 100%; border-collapse: collapse; margin-top: 12px; }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Pintura Lab</h1>
-        <nav aria-label="Navegación principal">
-            <a href="{{ route('inicio') }}">Inicio</a>
-            <a href="{{ route('categorias.index') }}">Categorías</a>
-        </nav>
-    </header>
+<header>
+    <h1>Pintura Lab · Panel de administración</h1>
+    <nav aria-label="Navegación del administrador">
+        <a href="{{ route('categorias.index') }}">Categorías</a>
+        <a href="{{ route('home') }}">Ver sitio del cliente</a>
+    </nav>
+</header>
 
     <main>
         @if (session('exito'))
