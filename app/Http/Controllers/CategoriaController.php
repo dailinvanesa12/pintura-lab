@@ -13,13 +13,16 @@ class CategoriaController extends Controller
     public function index(Request $request): View
     {
         $buscar = trim((string) $request->query('buscar', ''));
+ $estado = $request->query('estado', 'todas');
 
         $categorias = Categoria::query()
             ->when($buscar !== '', fn ($q) => $q->where('nombre', 'like', "%{$buscar}%"))
+            ->when($estado === 'activas', fn ($q) => $q->where('activa', true))
+            ->when($estado === 'inactivas', fn ($q) => $q->where('activa', false))
             ->orderBy('nombre')
             ->get();
 
-        return view('categorias.index', compact('categorias', 'buscar'));
+            return view('categorias.index', compact('categorias', 'buscar', 'estado'));
     }
 
     public function create(): View

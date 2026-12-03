@@ -8,18 +8,28 @@
         <a class="btn" href="{{ route('categorias.create') }}">+ Nueva categoría</a>
     </div>
 
-    {{-- Formulario HTML con método GET: búsqueda por nombre --}}
+    {{-- Formulario HTML con método GET: búsqueda por nombre y filtro por estado --}}
     <form method="GET" action="{{ route('categorias.index') }}">
         <label for="buscar">Buscar por nombre</label>
         <input type="text" id="buscar" name="buscar" value="{{ $buscar }}" placeholder="Ej: Esmaltes">
+
+        <label for="estado">Estado</label>
+        <select id="estado" name="estado">
+            <option value="todas" {{ $estado === 'todas' ? 'selected' : '' }}>Todas</option>
+            <option value="activas" {{ $estado === 'activas' ? 'selected' : '' }}>Activas</option>
+            <option value="inactivas" {{ $estado === 'inactivas' ? 'selected' : '' }}>Inactivas</option>
+        </select>
+
         <p>
             <button type="submit" class="btn">Buscar</button>
-            @if ($buscar !== '')
+            @if ($buscar !== '' || $estado !== 'todas')
                 <a class="btn btn-gris" href="{{ route('categorias.index') }}">Limpiar</a>
             @endif
         </p>
     </form>
+
     <p><strong>{{ $categorias->count() }}</strong> {{ $categorias->count() === 1 ? 'categoría' : 'categorías' }}</p>
+
     <table>
         <thead>
             <tr>
