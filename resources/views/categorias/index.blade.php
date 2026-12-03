@@ -19,7 +19,7 @@
             @endif
         </p>
     </form>
-
+    <p><strong>{{ $categorias->count() }}</strong> {{ $categorias->count() === 1 ? 'categoría' : 'categorías' }}</p>
     <table>
         <thead>
             <tr>
