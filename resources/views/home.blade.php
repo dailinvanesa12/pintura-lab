@@ -6,7 +6,7 @@
     <section class="hero">
         <h2>Dale color a tus ideas</h2>
         <p>Pinturas de alta calidad para transformar tus espacios</p>
-        <a class="btn" href="#categorias">Explorar catálogo</a>
+        <a class="btn" href="{{ route('catalogo.index') }}">Explorar catálogo</a>
     </section>
 
     <section class="seccion" id="categorias">
