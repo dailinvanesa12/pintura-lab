@@ -66,25 +66,90 @@
 .producto h3 { margin: 6px 0; font-size: 1.05rem; }
 .producto-descripcion { flex: 1; margin: 0 0 12px; color: #555; font-size: .92rem; }
 .producto-precio { margin: 0; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 1.2rem; color: var(--borgona); }
+/* Botón «Agregar al carrito» (solo diseño) */
+.btn-carrito { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+               margin-top: 12px; padding: 9px 12px; border: 0; border-radius: 6px;
+               background: var(--borgona); color: var(--marfil); cursor: pointer;
+               font-family: 'Nunito', sans-serif; font-weight: 700; transition: background .2s; }
+.btn-carrito:hover { background: #521624; }
 
 /* Pantallas pequeñas (celular): menos margen a los lados */
 @media (max-width: 600px) {
     .tienda-header, .seccion, .hero { padding-left: 16px; padding-right: 16px; }
 }
+/* ---------- Encabezado (según el mock-up) ---------- */
+.marca { display: flex; align-items: center; gap: 8px; }
+
+/* Menú: la página actual aparece como una "píldora" de color */
+.menu a { padding: 6px 16px; border-radius: 999px; margin-left: 4px; }
+.menu a.activo { background: var(--borgona); color: var(--marfil); }
+.menu span { margin-left: 4px; padding: 6px 12px; }
+
+/* Buscador e iconos de la derecha */
+.acciones { display: flex; align-items: center; gap: 14px; }
+.buscador { display: flex; align-items: center; background: #fff; border: 1px solid #333;
+            border-radius: 8px; padding: 2px 8px; }
+.buscador input { width: 150px; padding: 6px 4px; border: 0; outline: 0; background: transparent;
+                  font-family: 'Nunito', sans-serif; }
+.buscador button { display: flex; padding: 4px; border: 0; background: transparent;
+                   color: var(--borgona); cursor: pointer; }
+.icono { display: flex; color: var(--borgona); cursor: default; }
 
     </style>
 </head>
 <body>
-    <header class="tienda-header">
-        <a class="marca" href="{{ url('/') }}">Pintura Lab</a>
-        <nav class="menu" aria-label="Navegación principal">
-            <a href="{{ url('/') }}">Inicio</a>
-            <a href="{{ route('catalogo.index') }}">Catálogo</a>
-            <span class="pronto" title="Próximamente">Ofertas</span>
-            <span class="pronto" title="Próximamente">Nosotros</span>
-            <span class="pronto" title="Próximamente">Contacto</span>
-        </nav>
-    </header>
+<header class="tienda-header">
+    {{-- Logo: icono de rodillo + nombre de la tienda --}}
+    <a class="marca" href="{{ route('home') }}">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="14" height="6" rx="1.5"></rect>
+            <path d="M17 6h3v6H11v3"></path>
+            <rect x="9" y="15" width="4" height="6" rx="1"></rect>
+        </svg>
+        <span>Pintura Lab</span>
+    </a>
+
+    {{-- Menú: la página actual se marca con la clase "activo" --}}
+    <nav class="menu" aria-label="Navegación principal">
+        <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'activo' : '' }}">Inicio</a>
+        <a href="{{ route('catalogo.index') }}" class="{{ request()->routeIs('catalogo.*') ? 'activo' : '' }}">Catálogo</a>
+        <span class="pronto" title="Próximamente">Ofertas</span>
+        <span class="pronto" title="Próximamente">Nosotros</span>
+        <span class="pronto" title="Próximamente">Contacto</span>
+    </nav>
+
+    {{-- Buscador (GET) e iconos de usuario y carrito --}}
+    <div class="acciones">
+        <form class="buscador" method="GET" action="{{ route('catalogo.index') }}" role="search">
+            <input type="search" name="buscar" value="{{ request('buscar') }}"
+                   placeholder="Buscar producto" aria-label="Buscar producto">
+            <button type="submit" aria-label="Buscar">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="M21 21l-4.3-4.3"></path>
+                </svg>
+            </button>
+        </form>
+
+        <span class="icono" title="Próximamente: iniciar sesión">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c0-4 4-6 8-6s8 2 8 6"></path>
+            </svg>
+        </span>
+        <span class="icono" title="Próximamente: carrito">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"></path>
+            </svg>
+        </span>
+    </div>
+</header>
 
     <main>
         @yield('contenido')
