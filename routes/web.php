@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\CatalogoController;
 use App\Http\Controllers\InicioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
@@ -8,6 +9,9 @@ use App\Http\Controllers\HomeController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/inicio', [InicioController::class, 'index'])->name('inicio');
+// ---- Módulo: Catálogo de productos (vista del cliente) ----
+// GET: muestra los productos; admite ?categoria=ID para filtrar
+Route::get('/catalogo', [CatalogoController::class, 'index'])->name('catalogo.index');
 
 // ---- Módulo: Administración de categorías ----
 // GET: consultar / mostrar formularios
