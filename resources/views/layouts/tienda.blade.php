@@ -94,7 +94,24 @@
 .buscador button { display: flex; padding: 4px; border: 0; background: transparent;
                    color: var(--borgona); cursor: pointer; }
 .icono { display: flex; color: var(--borgona); cursor: default; }
+/* ---------- Banner del catálogo ---------- */
+.banner-catalogo { display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+                   min-height: 360px; padding: 40px; border-bottom: 1px solid #e3ddd1;
+                   background: url('{{ asset('img/banner-catalogo.png') }}') center 65% / cover no-repeat, var(--marfil); }
+.banner-catalogo h1 { margin: 0 0 12px; font-size: 2.4rem; color: #000; }
+.banner-catalogo h1 span { color: var(--borgona); }
+.banner-catalogo p { margin: 0 0 8px; }
+.banner-lema { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--borgona); }
+.btn-banner { display: inline-block; margin-top: 12px; padding: 10px 22px; border-radius: 999px;
+              background: var(--borgona); color: var(--marfil); text-decoration: none;
+              font-family: 'Nunito', sans-serif; font-weight: 700; }
+.btn-banner:hover { background: #521624; }
 
+/* Celular: banner más compacto */
+@media (max-width: 600px) {
+    .banner-catalogo { padding: 28px 16px; min-height: 300px; background-position: 70% center; }
+    .banner-catalogo h1 { font-size: 1.8rem; }
+}
     </style>
 </head>
 <body>

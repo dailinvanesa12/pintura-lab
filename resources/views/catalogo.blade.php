@@ -3,8 +3,14 @@
 @section('titulo', 'Catálogo')
 
 @section('contenido')
-    <section class="seccion">
-        <h2>Catálogo de productos</h2>
+    {{-- Banner superior del catálogo --}}
+    <section class="banner-catalogo">
+        <h1>Catálogo <span>de Pinturas</span></h1>
+        <p class="banner-lema">Dale color a tus ideas</p>
+        <p>Pinturas de alta calidad para transformar tus espacios</p>
+        <a class="btn-banner" href="#productos">Explorar catálogo</a>
+    </section>
+    <section class="seccion" id="productos">
 
         {{-- Filtro por categoría: cada enlace envía ?categoria=ID por GET --}}
         <nav class="filtros" aria-label="Filtrar por categoría">
