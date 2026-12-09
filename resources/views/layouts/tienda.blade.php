@@ -112,6 +112,24 @@
     .banner-catalogo { padding: 28px 16px; min-height: 300px; background-position: 70% center; }
     .banner-catalogo h1 { font-size: 1.8rem; }
 }
+/* ---------- Panel de filtros del catálogo ---------- */
+.catalogo { display: grid; grid-template-columns: 260px 1fr; gap: 28px; align-items: start; }
+.panel-filtros { background: var(--marfil); border: 1px solid #e3ddd1; border-radius: 10px; padding: 18px; }
+.panel-filtros h3 { margin: 0 0 8px; font-size: 1.1rem; }
+.panel-filtros h4 { margin: 16px 0 6px; font-family: 'Montserrat', sans-serif; font-size: .95rem; color: var(--borgona); }
+.opcion { display: flex; align-items: center; gap: 8px; padding: 4px 0; font-size: .92rem; cursor: pointer; }
+.opcion input { accent-color: var(--borgona); }
+.btn-filtrar { width: 100%; margin-top: 18px; padding: 10px; border: 0; border-radius: 6px;
+               background: var(--borgona); color: var(--marfil); cursor: pointer;
+               font-family: 'Nunito', sans-serif; font-weight: 700; }
+.btn-filtrar:hover { background: #521624; }
+.limpiar { display: block; margin-top: 10px; text-align: center; font-size: .85rem; color: var(--borgona); }
+.resultados .contador { text-align: left; margin: 0 0 16px; }
+
+/* Pantallas pequeñas: el panel de filtros pasa arriba de los productos */
+@media (max-width: 800px) {
+    .catalogo { grid-template-columns: 1fr; }
+}
     </style>
 </head>
 <body>

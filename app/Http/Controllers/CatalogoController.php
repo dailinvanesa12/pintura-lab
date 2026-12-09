@@ -13,33 +13,38 @@ class CatalogoController extends Controller
 {
     /**
      * Muestra el catálogo de productos.
-     * Parámetros GET opcionales:
-     *   ?categoria=ID  -> filtra por categoría
-     *   ?buscar=texto  -> busca por nombre del producto
+     * Parámetros GET opcionales (se pueden combinar):
+     *   ?buscar=texto       -> busca por nombre del producto
+     *   ?categorias[]=ID    -> una o varias categorías
+     *   ?precio_min=NUMERO  -> precio mínimo
      */
     public function index(Request $request)
     {
-        // Categorías activas para los botones de filtro, en orden alfabético
+        // Categorías activas para el panel de filtros, en orden alfabético
         $categorias = Categoria::where('activa', true)
             ->orderBy('nombre')
             ->get();
 
-        // Id de la categoría elegida (0 significa "todas")
-        $categoriaId = (int) $request->query('categoria', 0);
-
         // Texto buscado, sin espacios sobrantes
         $buscar = trim((string) $request->query('buscar', ''));
 
+        // Ids de las categorías marcadas (convertidos a número por seguridad)
+        $categoriasSel = array_map('intval', (array) $request->query('categorias', []));
+
+        // Precio mínimo elegido (0 significa "todos los precios")
+        $precioMin = (int) $request->query('precio_min', 0);
+
         // Solo productos activos cuya categoría también esté activa.
-        // Los filtros se aplican únicamente si el cliente los usó.
+        // Cada filtro se aplica únicamente si el cliente lo usó.
         $productos = Producto::with('categoria')
             ->where('activo', true)
             ->whereHas('categoria', fn ($q) => $q->where('activa', true))
-            ->when($categoriaId > 0, fn ($q) => $q->where('categoria_id', $categoriaId))
             ->when($buscar !== '', fn ($q) => $q->where('nombre', 'like', "%{$buscar}%"))
+            ->when(! empty($categoriasSel), fn ($q) => $q->whereIn('categoria_id', $categoriasSel))
+            ->when($precioMin > 0, fn ($q) => $q->where('precio', '>=', $precioMin))
             ->orderBy('nombre')
             ->get();
 
-        return view('catalogo', compact('categorias', 'productos', 'categoriaId', 'buscar'));
+        return view('catalogo', compact('categorias', 'productos', 'buscar', 'categoriasSel', 'precioMin'));
     }
 }
